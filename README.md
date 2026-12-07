@@ -16,3 +16,14 @@ Relay 继续负责鉴权和中转，App Server 保持执行入口。
 
 客户端功能验收以真实 iPhone 和真实 Relay 为准。随后用稳定 Bundle ID
 覆盖安装，并复验 SideStore 定时续签。GitHub Actions 使用公开仓库的标准 macOS runner，上传 IPA 和对应的调试符号。下载后在 SideStore 中签名安装。构建产物保留 7 天。
+
+## 覆盖安装
+
+所有 Codex Mobile iOS 构建固定使用 org.noxobscura.CodexMobile。打包会拒绝
+xtool.yml 中的其他 ID，并核对产物的 Info.plist。
+APP_VERSION 可设为新版本号。CI 默认用运行编号作为构建号，本地可用
+APP_BUILD_NUMBER 显式指定。SideStore 使用相同签名账号覆盖安装，保留原 App。
+
+用 XWinCode 打开本目录，在 Sources 下创建和保存设计用的 SwiftUI 文件。
+从 CodexMobileApp.swift 的 WindowGroup 选择要运行的页面，或在画布上单独预览。
+设计进行期间，可以独立开发 Relay 登录和会话接口。
